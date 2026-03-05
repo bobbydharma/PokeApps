@@ -26,3 +26,6 @@ rootProject.name = "PokeApps"
 include(":app")
 include(":core:database")
 include(":feature:auth")
+include(":core:common")
+include(":feature:pokemon")
+include(":core:network")
