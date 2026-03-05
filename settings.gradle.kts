@@ -24,4 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "PokeApps"
 include(":app")
- 
+include(":core:database")
+include(":feature:auth")
