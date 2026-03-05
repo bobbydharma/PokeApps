@@ -3,6 +3,8 @@ package com.example.database.di
 import android.content.Context
 import androidx.room.Room
 import com.example.database.PokeAppsDatabase
+import com.example.database.dao.PokemonDao
+import com.example.database.dao.RemoteKeyDao
 import com.example.database.dao.SessionDao
 import com.example.database.dao.UserDao
 import dagger.Module
@@ -33,5 +35,11 @@ object DatabaseModule {
 
     @Provides
     fun provideSessionDao(database: PokeAppsDatabase): SessionDao = database.sessionDao()
+
+    @Provides
+    fun providePokemonDao(database: PokeAppsDatabase): PokemonDao = database.pokemonDao()
+
+    @Provides
+    fun provideRemoteKeyDao(database: PokeAppsDatabase): RemoteKeyDao = database.remoteKeyDao()
 
 }
