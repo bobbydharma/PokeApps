@@ -13,6 +13,9 @@ interface PokemonDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(pokemons: List<PokemonEntity>)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(pokemon: PokemonEntity)
+
     @Query("SELECT * FROM pokemons ORDER BY orderIndex ASC")
     fun pagingSource(): PagingSource<Int, PokemonEntity>
 

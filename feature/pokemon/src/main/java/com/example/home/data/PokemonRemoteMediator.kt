@@ -5,6 +5,7 @@ import androidx.paging.LoadType
 import androidx.paging.PagingState
 import androidx.paging.RemoteMediator
 import androidx.room.withTransaction
+import com.example.common.utils.extractIdFromUrl
 import com.example.database.PokeAppsDatabase
 import com.example.database.entitiy.PokemonEntity
 import com.example.database.entitiy.RemoteKeyEntity
@@ -79,17 +80,16 @@ class PokemonRemoteMediator @Inject constructor(
                     RemoteKeyEntity(id = pokemonId, prevKey = prevKey, nextKey = nextKey)
                 }
 
-                val pokemonEntities = pokemons.mapIndexed { index, item ->
+                val pokemonEntities = pokemons.mapIndexed { _, item ->
                     val pokemonId = extractIdFromUrl(item.url.orEmpty())
                     PokemonEntity(
                         id = pokemonId,
                         name = item.name.orEmpty(),
                         url = item.url.orEmpty(),
-                        orderIndex = offset + index
+                        orderIndex = pokemonId
                     )
                 }
 
-                // Insert ke Room secara bersamaan
                 remoteKeyDao.insertAll(keys)
                 pokemonDao.insertAll(pokemonEntities)
             }
@@ -124,9 +124,5 @@ class PokemonRemoteMediator @Inject constructor(
     ): RemoteKeyEntity? {
         return state.pages.lastOrNull { it.data.isNotEmpty() }?.data?.lastOrNull()
             ?.let { pokemon -> remoteKeyDao.getRemoteKeyById(pokemon.id) }
-    }
-
-    private fun extractIdFromUrl(url: String): Int {
-        return url.trimEnd('/').substringAfterLast('/').toIntOrNull() ?: 0
     }
 }

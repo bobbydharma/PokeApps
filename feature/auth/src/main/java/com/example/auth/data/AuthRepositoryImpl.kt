@@ -50,7 +50,6 @@ class AuthRepositoryImpl @Inject constructor(
                 val savedUser = userDao.getUserById(userId)
                     ?: return@withContext Result.failure(Exception("Failed to create user"))
 
-                sessionDao.insert(SessionEntity(userId = savedUser.id))
                 Result.success(savedUser.toDomain())
             } catch (e: Exception) {
                 Result.failure(e)
