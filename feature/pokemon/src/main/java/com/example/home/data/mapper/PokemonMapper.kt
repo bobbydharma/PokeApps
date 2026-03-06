@@ -28,3 +28,13 @@ internal fun PokemonDetailResponse.toDomain(): PokemonDetailDomainModel {
         url = "$OFFICIAL_ARTWORK_BASE_URL/$id.png"
     )
 }
+
+internal fun PokemonDetailResponse.toEntity(): PokemonEntity {
+    val pokemonId = this.id ?: 0
+    return PokemonEntity(
+        id = pokemonId,
+        name = name.orEmpty(),
+        url = "$OFFICIAL_ARTWORK_BASE_URL/$id.png",
+        orderIndex = pokemonId
+    )
+}

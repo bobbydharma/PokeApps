@@ -14,3 +14,7 @@ fun formatDate(timestamp: Long): String {
     val sdf = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault())
     return sdf.format(Date(timestamp))
 }
+
+fun extractIdFromUrl(url: String): Int {
+    return url.trimEnd('/').substringAfterLast('/').toIntOrNull() ?: 0
+}

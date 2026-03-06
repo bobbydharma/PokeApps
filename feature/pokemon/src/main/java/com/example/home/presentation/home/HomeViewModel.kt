@@ -47,7 +47,6 @@ class HomeViewModel @Inject constructor(
             is HomeIntent.ToggleSearchActive -> {
                 _uiState.update { it.copy(isSearchActive = intent.isActive) }
                 if (!intent.isActive) {
-                    // Reset pencarian jika search bar ditutup
                     _uiState.update { it.copy(searchQuery = "", searchResults = emptyList()) }
                     searchQueryFlow.value = ""
                 }
