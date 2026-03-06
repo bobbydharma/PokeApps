@@ -3,8 +3,8 @@ package com.example.pokeapps.navigation
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
-import com.example.auth.presentation.navigation.authGraph
-import com.example.home.presentation.navigation.detailPokemonScreen
+import com.example.auth.navigation.authGraph
+import com.example.home.navigation.detailPokemonScreen
 
 @Composable
 fun AppNavGraph(

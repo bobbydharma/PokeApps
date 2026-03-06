@@ -3,7 +3,7 @@ package com.example.auth.data.mapper
 import com.example.auth.domain.model.UserDomainModel
 import com.example.database.entitiy.UserEntity
 
-fun UserEntity.toDomain(): UserDomainModel {
+internal fun UserEntity.toDomain(): UserDomainModel {
     return UserDomainModel(
         id = id,
         username = username,

@@ -15,13 +15,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.common.navigation.HomeRoutes
-import com.example.home.presentation.navigation.homeScreen
+import com.example.common.ui.theme.PokeAppsTheme
+import com.example.home.navigation.homeScreen
+import com.example.profile.navigation.profileScreen
 
 data class BottomNavItem(
     val route: Any,
@@ -56,42 +60,65 @@ fun MainScreen(
 
     Scaffold(
         bottomBar = {
-            NavigationBar {
-                bottomNavItems.forEach { item ->
-                    val selected = currentDestination?.hierarchy?.any {
-                        it.route?.contains(item.route::class.qualifiedName ?: "") == true
-                    } == true
-
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = {
-                            bottomNavController.navigate(item.route) {
-                                popUpTo(bottomNavController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
-                                contentDescription = item.label
-                            )
-                        },
-                        label = { Text(item.label) }
-                    )
+            PokeBottomBar(
+                currentDestination = currentDestination,
+                onNavigate = { route ->
+                    bottomNavController.navigate(route) {
+                        popUpTo(bottomNavController.graph.findStartDestination().id) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
                 }
-            }
+            )
         }
     ) { paddingValues ->
         NavHost(
             navController = bottomNavController,
             startDestination = HomeRoutes.Home,
-            modifier = Modifier.padding(paddingValues)
+            modifier = Modifier.padding(bottom = paddingValues.calculateBottomPadding())
         ) {
             homeScreen(onPokemonClick = onPokemonClick)
-//            profileScreen(onLogout = onLogout)
+            profileScreen(onLogout = onLogout)
         }
+    }
+}
+
+@Composable
+private fun PokeBottomBar(
+    currentDestination: NavDestination?,
+    onNavigate: (Any) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    NavigationBar(modifier = modifier) {
+        bottomNavItems.forEach { item ->
+            val selected = currentDestination?.hierarchy?.any {
+                it.route?.contains(item.route::class.qualifiedName ?: "") == true
+            } == true
+
+            NavigationBarItem(
+                selected = selected,
+                onClick = { onNavigate(item.route) },
+                icon = {
+                    Icon(
+                        imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
+                        contentDescription = item.label
+                    )
+                },
+                label = { Text(item.label) }
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Bottom Navigation Bar")
+@Composable
+private fun PokeBottomBarPreview() {
+    PokeAppsTheme {
+        PokeBottomBar(
+            currentDestination = null,
+            onNavigate = {}
+        )
     }
 }

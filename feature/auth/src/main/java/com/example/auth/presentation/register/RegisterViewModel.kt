@@ -61,8 +61,17 @@ class RegisterViewModel @Inject constructor(
 
             result.fold(
                 onSuccess = {
-                    _state.update { it.copy(isLoading = false) }
-                    _effect.send(RegisterEffect.NavigateToLogin)
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            username = "",
+                            email = "",
+                            password = "",
+                            confirmPassword = "",
+                            error = null
+                        )
+                    }
+                    _effect.send(RegisterEffect.SuccessRegisterSnackBar)
                 },
                 onFailure = { error ->
                     _state.update {
@@ -87,7 +96,7 @@ data class RegisterState(
 )
 
 sealed interface RegisterEffect {
-    object NavigateToLogin : RegisterEffect
+    object SuccessRegisterSnackBar : RegisterEffect
 }
 
 sealed interface RegisterIntent {
