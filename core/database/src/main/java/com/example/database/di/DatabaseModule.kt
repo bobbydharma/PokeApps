@@ -5,7 +5,6 @@ import androidx.room.Room
 import com.example.database.PokeAppsDatabase
 import com.example.database.dao.PokemonDao
 import com.example.database.dao.RemoteKeyDao
-import com.example.database.dao.SessionDao
 import com.example.database.dao.UserDao
 import dagger.Module
 import dagger.Provides
@@ -32,9 +31,6 @@ object DatabaseModule {
 
     @Provides
     fun provideUserDao(database: PokeAppsDatabase): UserDao = database.userDao()
-
-    @Provides
-    fun provideSessionDao(database: PokeAppsDatabase): SessionDao = database.sessionDao()
 
     @Provides
     fun providePokemonDao(database: PokeAppsDatabase): PokemonDao = database.pokemonDao()
