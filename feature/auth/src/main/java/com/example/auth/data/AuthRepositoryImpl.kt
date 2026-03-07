@@ -19,47 +19,55 @@ class AuthRepositoryImpl @Inject constructor(
 ) : AuthRepository {
 
     override suspend fun login(username: String, password: String): Result<UserDomainModel> {
-        return withContext(dispatchers.io) {
-            try {
-                val hashedPassword = HashUtil.hashString(password)
-                val userEntity = userDao.getUserByUsernameAndPassword(username, hashedPassword)
-                    ?: return@withContext Result.failure(IllegalArgumentException("Invalid username or password"))
-
-                sessionDao.insert(SessionEntity(userId = userEntity.id))
-                Result.success(userEntity.toDomain())
-            } catch (e: Exception) {
-                Result.failure(e)
+        return try {
+            val hashedPassword = withContext(dispatchers.default) {
+                HashUtil.hashString(password)
             }
+            val userEntity = userDao.getUserByUsernameAndPassword(username, hashedPassword)
+                ?: return Result.failure(IllegalArgumentException("Invalid username or password"))
+
+            sessionDao.insert(SessionEntity(userId = userEntity.id))
+            Result.success(userEntity.toDomain())
+        } catch (e: Exception) {
+            Result.failure(e)
         }
+
     }
 
-    override suspend fun register(username: String, email: String, password: String): Result<UserDomainModel> {
-        return withContext(dispatchers.io) {
-            try {
-                if (userDao.isUsernameTaken(username)) {
-                    return@withContext Result.failure(IllegalArgumentException("Username is already taken"))
-                }
+    override suspend fun register(
+        username: String,
+        email: String,
+        password: String
+    ): Result<UserDomainModel> {
+        return try {
 
-                val hashedPassword = HashUtil.hashString(password)
-                val userEntity = UserEntity(
-                    username = username,
-                    email = email,
-                    password = hashedPassword
-                )
-                val userId = userDao.insert(userEntity)
-                val savedUser = userDao.getUserById(userId)
-                    ?: return@withContext Result.failure(Exception("Failed to create user"))
-
-                Result.success(savedUser.toDomain())
-            } catch (e: Exception) {
-                Result.failure(e)
+            if (userDao.isUsernameTaken(username)) {
+                return Result.failure(IllegalArgumentException("Username is already taken"))
             }
+
+            val hashedPassword = withContext(dispatchers.default) {
+                HashUtil.hashString(password)
+            }
+            val userEntity = UserEntity(
+                username = username,
+                email = email,
+                password = hashedPassword
+            )
+            val userId = userDao.insert(userEntity)
+            val savedUser = userDao.getUserById(userId)
+                ?: return Result.failure(Exception("Failed to create user"))
+
+            Result.success(savedUser.toDomain())
+        } catch (e: Exception) {
+            Result.failure(e)
         }
     }
 
     override suspend fun hasActiveSession(): Boolean {
-        return withContext(dispatchers.io) {
+        return try {
             sessionDao.getSession() != null
+        } catch (_: Exception) {
+            false
         }
     }
 }
