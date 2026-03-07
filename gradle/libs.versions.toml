@@ -25,6 +25,7 @@ chucker = "4.0.0"
 coil = "2.7.0"
 foundationLayout = "1.10.4"
 coreSplashscreen = "1.2.0"
+securityCrypto = "1.1.0-alpha06"
 
 [libraries]
 # AndroidX Core
@@ -80,6 +81,9 @@ kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 #Chuker
 chucker-debug = { group = "com.github.chuckerteam.chucker", name = "library", version.ref = "chucker" }
 chucker-release = { group = "com.github.chuckerteam.chucker", name = "library-no-op", version.ref = "chucker" }
+
+#Security
+androidx-security-crypto-ktx = { group = "androidx.security", name = "security-crypto-ktx", version.ref = "securityCrypto" }
 
 # Testing
 junit = { group = "junit", name = "junit", version.ref = "junit" }

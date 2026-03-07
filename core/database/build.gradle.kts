@@ -48,4 +48,6 @@ dependencies {
     ksp(libs.hilt.android.compiler)
     implementation(libs.paging.runtime)
     implementation(libs.kotlinx.coroutines.android)
+
+    implementation(libs.androidx.security.crypto.ktx)
 }
